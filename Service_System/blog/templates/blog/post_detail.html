@@ -1,18 +1,26 @@
 {% extends 'blog/base.html' %}
-
 {% block content %}
-<div class="post">
-    {% if post.published_date %}
-    <div class="date">
-        {{ post.published_date }}
+<article class="post">
+  {% if post.published_date %}<div class="date">{{ post.published_date }}</div>{% endif %}
+  {% if user.is_authenticated %}
+    <a class="btn btn-default" href="{% url 'post_edit' pk=post.pk %}">Edit</a>
+  {% endif %}
+  <h1>{{ post.title }}</h1>
+  {% if post.game_id %}
+    <p><strong>Play #{{ post.game.play_number }} | User score: {{ post.game.score }}/100</strong></p>
+    <div style="display:flex; gap:12px; flex-wrap:wrap">
+      <figure style="max-width:45%"><img src="{{ post.game.before_image.url }}" style="max-width:100%" alt="Before"><figcaption>Before</figcaption></figure>
+      <figure style="max-width:45%"><img src="{{ post.game.after_image.url }}" style="max-width:100%" alt="After"><figcaption>After</figcaption></figure>
     </div>
-    {% endif %}
-    {% if user.is_authenticated %}
-    <a class="btn btn-default" href="{% url 'post_edit' pk=post.pk %}">
-        <span class="glyphicon glyphicon-pencil"></span>
-    </a>
-    {% endif %}
-    <h1>{{ post.title }}</h1>
-    <p>{{ post.text|linebreaksbr }}</p>
-</div>
+    <h3>AI prediction (ADDED / REMOVED)</h3>
+    <pre>{{ post.game.difference }}</pre>
+    <h3>Scoring details</h3>
+    <pre>{{ post.game.score_details }}</pre>
+    <h3>Ground truth</h3>
+    <ul>{% for item in post.game.ground_truths.all %}
+      <li>{{ item.change_type }} {{ item.class_name }} × {{ item.count }}</li>
+    {% endfor %}</ul>
+  {% endif %}
+  <p>{{ post.text|linebreaksbr }}</p>
+</article>
 {% endblock %}
