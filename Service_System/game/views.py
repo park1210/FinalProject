@@ -13,6 +13,7 @@ from rest_framework.response import Response
 from blog.models import Post
 from .models import GameSession, GroundTruth, PlayerCounter
 from .scoring import score_game
+from .spatial_payload import valid_detections, valid_spatial_result
 from .serializers import GameSessionCreateSerializer, GameSessionReadSerializer, GroundTruthSubmitSerializer
 
 
@@ -147,6 +148,19 @@ def worker_complete(request, pk):
     if difference != expected:
         return Response({"detail": "Difference mismatch"}, status=status.HTTP_400_BAD_REQUEST)
 
+    # All location fields are optional for old workers; partially supplied payloads are rejected.
+    before_detections = request.data.get("before_detections")
+    after_detections = request.data.get("after_detections")
+    spatial = request.data.get("spatial_difference")
+    provided = [x is not None for x in (before_detections, after_detections, spatial)]
+    if any(provided) and not all(provided):
+        return Response({"detail": "Incomplete spatial payload"}, status=status.HTTP_400_BAD_REQUEST)
+    if all(provided):
+        if not (valid_detections(before_detections, before)
+                and valid_detections(after_detections, after)
+                and valid_spatial_result(spatial, before_detections, after_detections)):
+            return Response({"detail": "Invalid spatial payload"}, status=status.HTTP_400_BAD_REQUEST)
+
     with transaction.atomic():
         game = get_object_or_404(GameSession.objects.select_for_update(), pk=pk)
         if game.status != GameSession.Status.PROCESSING or game.assigned_worker_id != request.user.pk:
@@ -155,12 +169,18 @@ def worker_complete(request, pk):
         game.before_counts = before
         game.after_counts = after
         game.difference = expected
+        if all(provided):
+            game.before_detections = before_detections
+            game.after_detections = after_detections
         game.score = calculation["score"]
         game.score_details = calculation["details"]
+        if all(provided):
+            # Diagnostic position candidates; class/count score remains unchanged.
+            game.score_details["spatial_candidates"] = spatial
         game.status = GameSession.Status.COMPLETED
         game.completed_at = timezone.now()
         game.error_message = ""
-        game.save(update_fields=["before_counts", "after_counts", "difference", "score", "score_details", "status", "completed_at", "error_message"])
+        game.save(update_fields=["before_counts", "after_counts", "difference", "before_detections", "after_detections", "score", "score_details", "status", "completed_at", "error_message"])
 
         if game.publish_to_blog:
             Post.objects.get_or_create(
