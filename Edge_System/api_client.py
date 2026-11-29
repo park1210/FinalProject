@@ -23,7 +23,6 @@ class GameAPIClient:
         self.session.headers.update({"Authorization": f"Token {self.token}"})
 
     def _url(self, path):
-        # Only server-returned relative paths are accepted.
         parsed = urlparse(path)
         if parsed.scheme or parsed.netloc or not path.startswith("/api/game/worker/"):
             raise GameAPIError("Invalid worker API path")
@@ -38,10 +37,8 @@ class GameAPIClient:
             raise GameAPIError(f"API request failed: {exc}") from exc
 
     def claim(self):
-        response = self._request("POST", "/api/game/worker/claim/")
-        if response.status_code == 204:
-            return None
-        return response.json()
+        with self._request("POST", "/api/game/worker/claim/") as response:
+            return None if response.status_code == 204 else response.json()
 
     def download(self, relative_url, target_path):
         path = Path(target_path)
@@ -57,16 +54,21 @@ class GameAPIClient:
             raise
         return path
 
-    def complete(self, game_id, before_counts, after_counts, difference):
-        response = self._request(
-            "POST", f"/api/game/worker/{game_id}/complete/",
-            json={"before_counts": before_counts, "after_counts": after_counts, "difference": difference}
-        )
-        return response.json()
+    def complete(self, game_id, before_counts, after_counts, difference,
+                 before_detections=None, after_detections=None, spatial_difference=None):
+        data = {
+            "before_counts": before_counts, "after_counts": after_counts,
+            "difference": difference,
+        }
+        if before_detections is not None:
+            data["before_detections"] = before_detections
+        if after_detections is not None:
+            data["after_detections"] = after_detections
+        if spatial_difference is not None:
+            data["spatial_difference"] = spatial_difference
+        with self._request("POST", f"/api/game/worker/{game_id}/complete/", json=data) as response:
+            return response.json()
 
     def fail(self, game_id, message="Analysis failed"):
-        response = self._request(
-            "POST", f"/api/game/worker/{game_id}/fail/",
-            json={"error_message": message}
-        )
-        return response.json()
+        with self._request("POST", f"/api/game/worker/{game_id}/fail/", json={"error_message": message}) as response:
+            return response.json()
