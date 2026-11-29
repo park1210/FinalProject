@@ -61,7 +61,11 @@ class GameAPITests(TestCase):
         claim = self.worker_api.post('/api/game/worker/claim/')
         self.assertEqual(claim.status_code, 200, claim.data)
         self.assertEqual(str(claim.data['id']), str(game_id))
-        self.assertEqual(self.worker_api.get(claim.data['before_download']).status_code, 200)
+        response = self.worker_api.get(claim.data['before_download'])
+        try:
+            self.assertEqual(response.status_code, 200)
+        finally:
+            response.close()
         self.assertEqual(self.other_api.get(claim.data['before_download']).status_code, 403)
         completion = self.worker_api.post(f'/api/game/worker/{game_id}/complete/', {
             'before_counts': {'cell phone': 1}, 'after_counts': {},
