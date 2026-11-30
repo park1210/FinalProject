@@ -125,6 +125,17 @@ public class MainActivity extends AppCompatActivity {
         );
 
         findViewById(
+                R.id.btn_game_history
+        ).setOnClickListener(
+                v -> startActivity(
+                        new Intent(
+                                MainActivity.this,
+                                HistoryActivity.class
+                        )
+                )
+        );
+
+        findViewById(
                 R.id.btn_game_start
         ).setOnClickListener(
                 v -> {
