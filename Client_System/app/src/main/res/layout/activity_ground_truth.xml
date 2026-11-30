@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+        <TextView android:id="@+id/truth_title" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="GroundTruth 입력"
+            android:textSize="22sp" android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="실제로 추가하거나 제거한 COCO 80종 물체를 등록하세요. 점수 계산은 아직 클래스·개수 기준입니다." />
+        <Spinner android:id="@+id/truth_class_spinner" android:layout_width="match_parent"
+            android:layout_height="48dp" />
+        <Spinner android:id="@+id/truth_change_spinner" android:layout_width="match_parent"
+            android:layout_height="48dp" />
+        <EditText android:id="@+id/truth_count" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="변화 수량 (1~20)"
+            android:inputType="number" android:text="1" />
+        <Button android:id="@+id/truth_add" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="이 변화 추가" />
+        <Button android:id="@+id/truth_reset" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="변화 목록 초기화" />
+        <TextView android:id="@+id/truth_items" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:padding="12dp" />
+        <CheckBox android:id="@+id/truth_publish" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="게임 완료 후 Blog에 사진과 결과 공개 게시"
+            android:checked="false" />
+        <Button android:id="@+id/truth_submit" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="정답 제출 → READY" />
+        <TextView android:id="@+id/truth_status" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:padding="8dp" android:text="아직 제출되지 않았습니다" />
+    </LinearLayout>
+</ScrollView>

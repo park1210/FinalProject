@@ -18,6 +18,14 @@
         <activity
             android:name=".UploadActivity"
             android:exported="false" />
+        
+        <activity
+            android:name=".GameCreateActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".GameTruthActivity"
+            android:exported="false" />
 
         <activity
             android:name=".MainActivity"

@@ -123,6 +123,16 @@ public class MainActivity extends AppCompatActivity {
                 R.layout.activity_main
         );
 
+        findViewById(
+                R.id.main_layout
+        ).setOnClickListener(
+                v -> startActivity(
+                        new Intent(
+                                MainActivity.this,
+                                UploadActivity.class
+                        )
+                )
+        );
 
         // -----------------------------------------------------
         // UI 연결
