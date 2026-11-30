@@ -9,6 +9,7 @@ import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.content.Intent;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -121,8 +122,14 @@ public class GroundTruthActivity extends AppCompatActivity {
                     throw new IllegalStateException("Expected READY: " + result);
                 }
                 runOnUiThread(() -> {
-                    statusText.setText("READY! 게임 ID: " + gameId + "\nEdge 워커 실행 후 결과를 확인할 수 있습니다.");
+                    statusText.setText("READY! 결과 화면으로 이동합니다.");
+
                     Toast.makeText(this, "정답 등록 완료", Toast.LENGTH_LONG).show();
+                    Intent intent = new Intent(this, GameResultActivity.class);
+                    intent.putExtra("server", server);
+                    intent.putExtra("game_id", gameId);
+                    startActivity(intent);
+                    finish();
                 });
             } catch (Exception e) {
                 runOnUiThread(() -> {

@@ -30,6 +30,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".GameResultActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
