@@ -86,3 +86,5 @@ desktop.ini
 *.log
 *.tmp
 *.temp
+
+*.bbox_bak
