@@ -9,11 +9,12 @@
         <EditText android:id="@+id/game_server_url" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:hint="서버 URL"
             android:inputType="textUri" android:singleLine="true" />
-        <EditText android:id="@+id/game_player_token" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:hint="PLAYER Token (Worker Token 아님)"
-            android:inputType="textPassword" android:singleLine="true" />
+        <Button android:id="@+id/game_login_button" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="최초 로그인 / 계정 변경" />
+        <Button android:id="@+id/game_logout_button" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="저장된 인증 정보 삭제 (로그아웃)" />
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="개발용: 에뮬레이터 http://10.0.2.2:8000 / 배포용: PythonAnywhere HTTPS" />
+            android:text="에뮬레이터 개발용: http://10.0.2.2:8000 / 배포용: HTTPS" />
         <Button android:id="@+id/game_pick_before" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:text="Before 사진 선택" />
         <ImageView android:id="@+id/game_before_preview" android:layout_width="match_parent"
@@ -27,6 +28,7 @@
         <Button android:id="@+id/game_create_button" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:text="게임 생성 (DRAFT)" />
         <TextView android:id="@+id/game_create_status" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:padding="8dp" android:text="사진을 두 장 선택해 주세요" />
+            android:layout_height="wrap_content" android:padding="8dp"
+            android:text="인증 확인 중..." />
     </LinearLayout>
 </ScrollView>

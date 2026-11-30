@@ -42,10 +42,10 @@ public class GroundTruthActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_ground_truth);
         server = getIntent().getStringExtra("server");
-        token = getIntent().getStringExtra("player_token");
+        token = GameAuthStore.tokenFor(this, server);
         gameId = getIntent().getStringExtra("game_id");
         if (server == null || token == null || gameId == null) {
-            Toast.makeText(this, "게임 인증 정보가 없습니다", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "게임 인증 정보가 없습니다. 다시 로그인하세요.", Toast.LENGTH_LONG).show();
             finish();
             return;
         }

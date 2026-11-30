@@ -83,20 +83,53 @@ public final class GameApiClient {
         write(out, "\r\n");
     }
 
-    public JSONObject createGame(Uri before, Uri after) throws Exception {
-        String boundary = "Boundary" + UUID.randomUUID().toString().replace("-", "");
-        HttpURLConnection conn = connection("/api/game/", "POST");
+    public JSONObject createGame(
+            Uri before,
+            Uri after
+    ) throws Exception {
+
+        String boundary = "Boundary" +
+                UUID.randomUUID().toString().replace("-", "");
+
+        // 요청 전체를 먼저 구성하여 정확한 Content-Length를 계산
+        ByteArrayOutputStream body = new ByteArrayOutputStream();
+
+        filePart(body, boundary, "before_image", before);
+        filePart(body, boundary, "after_image", after);
+        write(body, "--" + boundary + "--\r\n");
+
+        byte[] payload = body.toByteArray();
+
+        // Django 서버의 이미지당 10MB 제한을 고려한 요청 크기 검사
+        if (payload.length > 21 * 1024 * 1024) {
+            throw new IOException("업로드 데이터가 너무 큽니다.");
+        }
+
+        HttpURLConnection conn = connection(
+                "/api/game/",
+                "POST"
+        );
+
         try {
             conn.setDoOutput(true);
-            conn.setChunkedStreamingMode(8192);
-            conn.setRequestProperty("Content-Type", "multipart/form-data; boundary=" + boundary);
+
+            // Chunked 대신 Content-Length가 있는 요청
+            conn.setFixedLengthStreamingMode(payload.length);
+
+            conn.setRequestProperty(
+                    "Content-Type",
+                    "multipart/form-data; boundary=" + boundary
+            );
+
             try (OutputStream out = conn.getOutputStream()) {
-                filePart(out, boundary, "before_image", before);
-                filePart(out, boundary, "after_image", after);
-                write(out, "--" + boundary + "--\r\n");
+                out.write(payload);
             }
+
             return new JSONObject(responseBody(conn));
-        } finally { conn.disconnect(); }
+
+        } finally {
+            conn.disconnect();
+        }
     }
 
     public JSONObject submitGroundTruth(String id, JSONArray items, boolean publish) throws Exception {

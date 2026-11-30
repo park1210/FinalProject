@@ -4,7 +4,7 @@
     <uses-permission android:name="android.permission.INTERNET"/>
 
     <application
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
@@ -19,12 +19,14 @@
             android:name=".UploadActivity"
             android:exported="false" />
         
+        <activity android:name=".GameLoginActivity" android:exported="false" />
+
         <activity
             android:name=".GameCreateActivity"
             android:exported="false" />
 
         <activity
-            android:name=".GameTruthActivity"
+            android:name=".GroundTruthActivity"
             android:exported="false" />
 
         <activity

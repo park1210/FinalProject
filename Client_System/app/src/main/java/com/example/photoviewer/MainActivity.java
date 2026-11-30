@@ -54,8 +54,9 @@ public class MainActivity extends AppCompatActivity {
     // Server
     // =========================================================
 
+    // https://jaewoo1210.pythonanywhere.com
     private static final String SITE_URL =
-            "https://jaewoo1210.pythonanywhere.com";
+            "http://10.0.2.2:8000";
 
 
     // =========================================================
@@ -124,14 +125,16 @@ public class MainActivity extends AppCompatActivity {
         );
 
         findViewById(
-                R.id.main_layout
+                R.id.btn_game_start
         ).setOnClickListener(
-                v -> startActivity(
-                        new Intent(
-                                MainActivity.this,
-                                UploadActivity.class
-                        )
-                )
+                v -> {
+                    Intent intent = new Intent(
+                            MainActivity.this,
+                            GameCreateActivity.class
+                    );
+                    startActivity(intent);
+                }
+
         );
 
         // -----------------------------------------------------
