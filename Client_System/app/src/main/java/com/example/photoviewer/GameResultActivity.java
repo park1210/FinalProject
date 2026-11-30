@@ -130,7 +130,7 @@ public class GameResultActivity extends AppCompatActivity {
             winner.setText("USER".equals(win) ? "USER 승리" : "AI".equals(win) ? "AI 승리" : "판정 정보 없음");
             counts.setText("YOLO가 예측한 변화\n" + formatDifference(game.optJSONObject("difference")));
             details.setText(formatScore(info) + "\n\n실제 변경 사항 (GroundTruth)\n" + formatTruth(game.optJSONArray("ground_truths")));
-            spatial.setText(formatSpatial(info == null ? null : info.optJSONObject("spatial_candidates"))
+            spatial.setText(formatSpatial(info == null ? null : info.optJSONObject("spatial_candidates"), info != null && "SPATIAL_BBOX_V1".equals(info.optString("grading_mode")))
                     + "\n\nBefore 검출\n" + formatDetections(game.optJSONArray("before_detections"))
                     + "\n\nAfter 검출\n" + formatDetections(game.optJSONArray("after_detections")));
             int blogId = game.isNull("blog_post_id") ? 0 : game.optInt("blog_post_id", 0);
@@ -194,10 +194,10 @@ public class GameResultActivity extends AppCompatActivity {
         return sb.toString().trim();
     }
 
-    private static String formatSpatial(JSONObject obj) {
+    private static String formatSpatial(JSONObject obj, boolean scored) {
         if (obj == null) return "위치 분석 후보 없음 (구버전 워커 또는 미제공)";
         JSONArray add = obj.optJSONArray("added"), remove = obj.optJSONArray("removed"), matched = obj.optJSONArray("matched");
-        return "위치 기반 탐지 후보 (점수 미반영)"
+        return (scored ? "위치 기반 탐지 결과 (점수 반영)" : "위치 기반 탐지 후보 (점수 미반영)")
                 + "\n추가 후보: " + (add == null ? 0 : add.length())
                 + " / 제거 후보: " + (remove == null ? 0 : remove.length())
                 + " / 동일 객체 매칭: " + (matched == null ? 0 : matched.length());

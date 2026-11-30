@@ -13,6 +13,7 @@ from rest_framework.response import Response
 from blog.models import Post
 from .models import GameSession, GroundTruth, PlayerCounter
 from .scoring import score_game
+from .location_grading import location_score
 from .spatial_payload import valid_detections, valid_spatial_result
 from .serializers import GameSessionCreateSerializer, GameSessionReadSerializer, GroundTruthSubmitSerializer
 
@@ -165,7 +166,12 @@ def worker_complete(request, pk):
         game = get_object_or_404(GameSession.objects.select_for_update(), pk=pk)
         if game.status != GameSession.Status.PROCESSING or game.assigned_worker_id != request.user.pk:
             return Response({"detail": "Not claimed by this worker"}, status=status.HTTP_409_CONFLICT)
-        calculation = score_game(game.ground_truths.all(), expected)
+        if game.truth_annotations:
+            if not all(provided):
+                return Response({"detail": "Bounding-box scoring requires spatial worker results"}, status=status.HTTP_400_BAD_REQUEST)
+            calculation = location_score(game.truth_annotations, spatial)
+        else:
+            calculation = score_game(game.ground_truths.all(), expected)
         game.before_counts = before
         game.after_counts = after
         game.difference = expected

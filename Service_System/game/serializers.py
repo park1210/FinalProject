@@ -58,7 +58,7 @@ class GameSessionReadSerializer(serializers.ModelSerializer):
         fields = (
             "id", "play_number", "status", "publish_to_blog", "created_at", "claimed_at", "completed_at",
             "before_counts", "after_counts", "difference", "before_detections", "after_detections",
-            "score", "score_details", "ground_truths", "blog_post_id", "error_message",
+            "score", "score_details", "truth_annotations", "ground_truths", "blog_post_id", "error_message",
         )
         read_only_fields = fields
 

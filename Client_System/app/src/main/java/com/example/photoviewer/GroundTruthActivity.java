@@ -18,7 +18,7 @@ import org.json.JSONObject;
 
 public class GroundTruthActivity extends AppCompatActivity {
     // Exact COCO 80 names, ordered as the pretrained YOLOv5 model.
-    private static final String[] CLASSES = {
+    public static final String[] CLASSES = {
             "person", "bicycle", "car", "motorcycle", "airplane", "bus", "train", "truck", "boat",
             "traffic light", "fire hydrant", "stop sign", "parking meter", "bench", "bird", "cat",
             "dog", "horse", "sheep", "cow", "elephant", "bear", "zebra", "giraffe", "backpack",

@@ -25,6 +25,8 @@
             android:name=".GameCreateActivity"
             android:exported="false" />
 
+        <activity android:name=".BoundingBoxTruthActivity" android:exported="false" />
+
         <activity
             android:name=".GroundTruthActivity"
             android:exported="false" />

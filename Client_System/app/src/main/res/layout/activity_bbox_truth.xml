@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="14dp">
+        <TextView android:id="@+id/bbox_title" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Beat the YOLO · 위치 정답" android:textSize="22sp"
+            android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="사진에서 물체를 드래그해 사각형을 만든 다음 종류를 선택하세요. 상자를 드래그하면 이동, 오른쪽 아래 모서리를 끌면 크기 조절, 탭하면 수정·삭제할 수 있습니다." />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button android:id="@+id/bbox_before" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:text="Before 편집"/>
+            <Button android:id="@+id/bbox_after" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:text="After 편집"/>
+        </LinearLayout>
+        <TextView android:id="@+id/bbox_side" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Before" android:textStyle="bold" />
+        <com.example.photoviewer.BoxEditorView android:id="@+id/bbox_editor"
+            android:layout_width="match_parent" android:layout_height="360dp" />
+        <TextView android:id="@+id/bbox_count" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:padding="8dp" android:text="객체 0개" />
+        <CheckBox android:id="@+id/bbox_publish" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="완료 후 Image Blog 공개" />
+        <Button android:id="@+id/bbox_submit" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="위치 정답 제출 → READY" />
+        <TextView android:id="@+id/bbox_status" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:padding="8dp" android:text="이미지를 불러오는 중..." />
+    </LinearLayout>
+</ScrollView>

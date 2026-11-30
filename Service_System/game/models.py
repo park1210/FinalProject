@@ -31,6 +31,7 @@ class GameSession(models.Model):
     after_detections = models.JSONField(default=list, blank=True)
     score = models.PositiveSmallIntegerField(null=True, blank=True)
     score_details = models.JSONField(default=dict, blank=True)
+    truth_annotations = models.JSONField(default=dict, blank=True)
     error_message = models.CharField(max_length=500, blank=True, default="")
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
     claimed_at = models.DateTimeField(null=True, blank=True)

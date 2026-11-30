@@ -88,7 +88,7 @@ public class GameCreateActivity extends AppCompatActivity {
                 if (!"DRAFT".equals(game.optString("status")))
                     throw new IllegalStateException("예상 상태 DRAFT가 아닙니다: " + game.optString("status"));
                 runOnUiThread(() -> {
-                    Intent intent = new Intent(this, GroundTruthActivity.class);
+                    Intent intent = new Intent(this, BoundingBoxTruthActivity.class);
                     intent.putExtra("server", server);
                     intent.putExtra("game_id", id);
                     intent.putExtra("play_number", game.optInt("play_number", 0));
