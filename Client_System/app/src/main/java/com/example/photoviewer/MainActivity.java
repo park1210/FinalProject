@@ -56,7 +56,7 @@ public class MainActivity extends AppCompatActivity {
 
     // https://jaewoo1210.pythonanywhere.com
     private static final String SITE_URL =
-            "http://10.0.2.2:8000";
+            "https://jaewoo1210.pythonanywhere.com";
 
 
     // =========================================================

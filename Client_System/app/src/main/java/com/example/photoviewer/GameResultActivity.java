@@ -120,7 +120,10 @@ public class GameResultActivity extends AppCompatActivity {
 
     private void render(JSONObject game) {
         int n = game.optInt("play_number", 0);
-        title.setText(String.format(Locale.US, "Play #%03d · Beat the YOLO", n));
+        String demoId = game.optString("demo_id", "");
+        title.setText(demoId.isEmpty()
+                ? String.format(Locale.US, "Play #%03d · Beat the YOLO", n)
+                : demoId + " · Beat the YOLO");
         String status = game.optString("status", "UNKNOWN");
         state.setText("상태: " + status);
         if ("COMPLETED".equals(status)) {

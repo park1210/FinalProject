@@ -116,7 +116,10 @@ public class HistoryActivity extends AppCompatActivity {
 
     private static String formatEntry(JSONObject game) {
         int number = game.optInt("play_number", 0);
-        String title = number > 0 ? String.format(Locale.US, "Play #%03d", number) : "Play";
+        String demoId = game.optString("demo_id", "");
+        String title = !demoId.isEmpty()
+                ? demoId + " · " + String.format(Locale.US, "Play #%03d", number)
+                : (number > 0 ? String.format(Locale.US, "Play #%03d", number) : "Play");
         String state = game.optString("status", "UNKNOWN");
         String score = "COMPLETED".equals(state) && !game.isNull("score")
                 ? game.optInt("score") + "/100점" : "점수 대기";

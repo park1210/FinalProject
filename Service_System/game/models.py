@@ -19,6 +19,7 @@ class GameSession(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="game_sessions")
     play_number = models.PositiveIntegerField(null=True, blank=True, editable=False)
+    demo_id = models.CharField(max_length=40, blank=True, default="")
     before_image = models.ImageField(upload_to="game/before/%Y/%m/%d/")
     after_image = models.ImageField(upload_to="game/after/%Y/%m/%d/")
     status = models.CharField(max_length=12, choices=Status.choices, default=Status.DRAFT, db_index=True)
@@ -42,7 +43,7 @@ class GameSession(models.Model):
         constraints = [models.UniqueConstraint(fields=["owner", "play_number"], name="unique_owner_play_number")]
 
     def __str__(self):
-        return f"Play #{self.play_number} ({self.status})"
+        return f"{self.demo_id or f'Play #{self.play_number}'} ({self.status})"
 
 
 class GroundTruth(models.Model):

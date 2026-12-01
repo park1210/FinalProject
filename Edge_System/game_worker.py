@@ -8,12 +8,15 @@ from api_client import GameAPIClient, GameAPIError
 from difference_analyzer import DifferenceAnalyzer
 from image_detector import ImageDetector
 from spatial_analyzer import compare_positions
+from demo_preview import show_preview
 
 LOGGER = logging.getLogger("game_worker")
 
 
-def process_job(api, detector, job):
+def process_job(api, detector, job, preview=False, preview_seconds=12):
     game_id = job["id"]
+    demo_id = job.get("demo_id") or game_id
+    LOGGER.info("Processing %s (UUID: %s)", demo_id, game_id)
     with TemporaryDirectory(prefix="game_worker_") as temporary:
         root = Path(temporary)
         before_path = api.download(job["before_download"], root / "before.jpg")
@@ -30,8 +33,16 @@ def process_job(api, detector, job):
             after_detections=after_detections,
             spatial_difference=spatial,
         )
-        LOGGER.info("Completed %s: counts=%s spatial=%s", game_id, difference,
-                    {k: len(v) for k, v in spatial.items()})
+        LOGGER.info("Completed %s (UUID: %s): counts=%s spatial=%s", demo_id,
+                    game_id, difference, {k: len(v) for k, v in spatial.items()})
+        if preview:
+            # Visualization happens AFTER successful completion. A GUI failure must
+            # never turn an already completed game into a failed one.
+            try:
+                show_preview(before_path, after_path, before_detections,
+                             after_detections, demo_id, seconds=preview_seconds)
+            except Exception as exc:
+                LOGGER.warning("Preview unavailable for %s: %s", demo_id, exc)
 
 
 def main():
@@ -39,6 +50,10 @@ def main():
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--interval", type=float, default=3.0)
     parser.add_argument("--once", action="store_true")
+    parser.add_argument("--preview", action="store_true",
+                        help="Show downloaded Before/After images with YOLO bounding boxes")
+    parser.add_argument("--preview-seconds", type=float, default=12.0,
+                        help="How long to show each game preview (default: 12)")
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -61,7 +76,8 @@ def main():
             time.sleep(max(args.interval, 1))
             continue
         try:
-            process_job(api, detector, job)
+            process_job(api, detector, job, preview=args.preview,
+                        preview_seconds=args.preview_seconds)
         except Exception:
             LOGGER.exception("Analysis failed for game %s", job["id"])
             try:

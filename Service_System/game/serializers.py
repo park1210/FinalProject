@@ -6,8 +6,8 @@ from .models import GameSession, GroundTruth
 class GameSessionCreateSerializer(serializers.ModelSerializer):
     class Meta:
         model = GameSession
-        fields = ("id", "play_number", "before_image", "after_image", "status", "created_at")
-        read_only_fields = ("id", "play_number", "status", "created_at")
+        fields = ("id", "play_number", "demo_id", "before_image", "after_image", "status", "created_at")
+        read_only_fields = ("id", "play_number", "demo_id", "status", "created_at")
 
     def validate(self, attrs):
         for key in ("before_image", "after_image"):
@@ -56,7 +56,7 @@ class GameSessionReadSerializer(serializers.ModelSerializer):
     class Meta:
         model = GameSession
         fields = (
-            "id", "play_number", "status", "publish_to_blog", "created_at", "claimed_at", "completed_at",
+            "id", "play_number", "demo_id", "status", "publish_to_blog", "created_at", "claimed_at", "completed_at",
             "before_counts", "after_counts", "difference", "before_detections", "after_detections",
             "score", "score_details", "truth_annotations", "ground_truths", "blog_post_id", "error_message",
         )

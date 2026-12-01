@@ -46,7 +46,11 @@ public class BoundingBoxTruthActivity extends AppCompatActivity {
         publish=findViewById(R.id.bbox_publish);
         submit.setEnabled(false);
         int n=getIntent().getIntExtra("play_number",0);
-        ((TextView)findViewById(R.id.bbox_title)).setText(String.format(Locale.US,"Play #%03d · Bounding Box",n));
+        String demoId = getIntent().getStringExtra("demo_id");
+        ((TextView)findViewById(R.id.bbox_title)).setText(
+                demoId != null && !demoId.isEmpty()
+                        ? demoId + " · Bounding Box"
+                        : String.format(Locale.US,"Play #%03d · Bounding Box",n));
         editor.setCallback(new BoxEditorView.Callback() {
             @Override public void onNewBox(int index) { selectClass(index, true); }
             @Override public void onTapBox(int index) {

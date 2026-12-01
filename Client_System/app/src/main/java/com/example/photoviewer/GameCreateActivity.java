@@ -92,8 +92,9 @@ public class GameCreateActivity extends AppCompatActivity {
                     intent.putExtra("server", server);
                     intent.putExtra("game_id", id);
                     intent.putExtra("play_number", game.optInt("play_number", 0));
+                    intent.putExtra("demo_id", game.optString("demo_id", ""));
                     startActivity(intent);
-                    status.setText("DRAFT 생성 성공: " + id);
+                    status.setText("DRAFT 생성 성공: " + game.optString("demo_id", id));
                     createButton.setEnabled(true);
                 });
             } catch (Exception e) {

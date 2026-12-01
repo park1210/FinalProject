@@ -1,3 +1,4 @@
+import os
 from django.db import transaction
 from django.db.models import F
 from django.http import FileResponse, Http404
@@ -34,7 +35,12 @@ class GameListCreateView(generics.ListCreateAPIView):
         counter, _ = PlayerCounter.objects.get_or_create(owner=self.request.user)
         PlayerCounter.objects.filter(pk=counter.pk).update(last_number=F("last_number") + 1)
         counter.refresh_from_db()
-        serializer.save(owner=self.request.user, play_number=counter.last_number)
+        suffix = os.getenv("GAME_DEMO_SUFFIX", "5460")
+        if not (len(suffix) == 4 and suffix.isdigit()):
+            raise ValueError("GAME_DEMO_SUFFIX must contain exactly four digits")
+        demo_id = f"BTY-{suffix}-{counter.last_number:03d}"
+        serializer.save(owner=self.request.user, play_number=counter.last_number,
+                        demo_id=demo_id)
 
 
 class GameDetailView(generics.RetrieveAPIView):
@@ -99,7 +105,7 @@ def worker_claim(request):
             status=GameSession.Status.PROCESSING, assigned_worker=request.user, claimed_at=timezone.now()
         )
         if updated:
-            return Response({"id": str(candidate), "before_download": f"/api/game/worker/{candidate}/image/before/", "after_download": f"/api/game/worker/{candidate}/image/after/"})
+            return Response({"id": str(candidate), "demo_id": GameSession.objects.only("demo_id").get(pk=candidate).demo_id, "before_download": f"/api/game/worker/{candidate}/image/before/", "after_download": f"/api/game/worker/{candidate}/image/after/"})
 
 
 def _send_image(image, kind):
@@ -193,13 +199,13 @@ def worker_complete(request, pk):
                 game=game,
                 defaults={
                     "author": game.owner,
-                    "title": f"Play #{game.play_number:03d}",
+                    "title": f"{game.demo_id} | Play #{game.play_number:03d}" if game.demo_id else f"Play #{game.play_number:03d}",
                     "text": f"User score: {game.score}/100\nAI detected: {expected}\nResult: {calculation['details']['winner']}",
                     "image": game.before_image.name,
                     "published_date": timezone.now(),
                 }
             )
-    return Response({"id": str(game.pk), "status": game.status, "score": game.score, "score_details": game.score_details})
+    return Response({"id": str(game.pk), "demo_id": game.demo_id, "status": game.status, "score": game.score, "score_details": game.score_details})
 
 
 @api_view(["POST"])

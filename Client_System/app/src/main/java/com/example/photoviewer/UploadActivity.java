@@ -66,7 +66,7 @@ public class UploadActivity extends AppCompatActivity {
     
     // https://jaewoo1210.pythonanywhere.com
     private static final String SITE_URL =
-            "http://10.0.2.2:8000";
+            "https://jaewoo1210.pythonanywhere.com";
 
     private static final int AUTHOR_ID = 1;
 
