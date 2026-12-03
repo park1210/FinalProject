@@ -1,0 +1,15 @@
+Beat the YOLO — FinalProject
+
+GitHub Repository:
+https://github.com/park1210/FinalProject
+
+PythonAnywhere (Image Blog / Service):
+https://jaewoo1210.pythonanywhere.com/
+
+Image Blog REST API:
+https://jaewoo1210.pythonanywhere.com/api_root/Post/
+
+Game REST API (Token authentication required):
+https://jaewoo1210.pythonanywhere.com/api/game/
+
+Note: Android Native App and Edge Worker are executed locally; they do not have public website URLs.
